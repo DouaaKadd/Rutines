@@ -1,0 +1,368 @@
+/*
+ * Estils de la vista detall de rutina (client).
+ * Aplicats a resources/views/client/rutines/show.blade.php.
+ */
+
+.rutina-detall {
+    --rutina-primary: #593196;
+    --rutina-primary-soft: #ebddff;
+    --rutina-primary-dark: #4f1c9e;
+    --rutina-surface: #fcf9f8;
+    --rutina-surface-low: #f6f3f2;
+    --rutina-surface-container: #f0eded;
+    --rutina-on-surface: #1c1b1b;
+    --rutina-on-surface-variant: #4a4453;
+    --rutina-outline: #ccc3d5;
+    --rutina-error: #ba1a1a;
+    --rutina-secondary-container: #dac5fe;
+    --rutina-on-secondary-container: #3e2a67;
+}
+
+.rutina-detall h2,
+.rutina-detall h3,
+.rutina-detall h4 {
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.rutina-detall .portada-seccio {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+}
+
+@media (min-width: 992px) {
+    .rutina-detall .portada-seccio {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.rutina-detall .portada-principal {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--rutina-surface-low);
+    border-radius: 1.5rem;
+    padding: 2rem;
+}
+
+.rutina-detall .portada-principal::before {
+    content: "";
+    position: absolute;
+    top: -5rem;
+    right: -5rem;
+    width: 16rem;
+    height: 16rem;
+    border-radius: 50%;
+    background-color: rgba(89, 49, 150, 0.06);
+}
+
+.rutina-detall .portada-contingut {
+    position: relative;
+    z-index: 1;
+}
+
+.rutina-detall .portada-distintiu {
+    display: inline-block;
+    background-color: var(--rutina-primary-soft);
+    color: var(--rutina-primary-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.rutina-detall .portada-titol {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    color: var(--rutina-on-surface);
+}
+
+.rutina-detall .portada-resum {
+    color: var(--rutina-on-surface-variant);
+    margin-bottom: 1.5rem;
+    max-width: 55ch;
+}
+
+.rutina-detall .portada-estadistiques {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.rutina-detall .xip-estadistica {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(8px);
+    padding: 0.6rem 1rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    color: var(--rutina-on-surface);
+}
+
+.rutina-detall .xip-estadistica .material-symbols-outlined {
+    color: var(--rutina-primary);
+}
+
+.rutina-detall .portada-lateral {
+    background-color: var(--rutina-primary);
+    color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1rem 2rem rgba(89, 49, 150, 0.25);
+    min-height: 180px;
+}
+
+.rutina-detall .portada-lateral h3 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.rutina-detall .portada-lateral p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+.rutina-detall .boto-tornar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #ffffff;
+    color: var(--rutina-primary);
+    font-weight: 700;
+    padding: 0.85rem 1.25rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+    text-align: center;
+}
+
+.rutina-detall .boto-tornar:hover {
+    transform: scale(1.02);
+    color: var(--rutina-primary);
+}
+
+.rutina-detall .capcalera-seccio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+}
+
+.rutina-detall .capcalera-seccio h3 {
+    font-size: 1.4rem;
+    margin: 0;
+    color: var(--rutina-on-surface);
+}
+
+.rutina-detall .capcalera-seccio .barra-accent {
+    display: block;
+    width: 3rem;
+    height: 0.25rem;
+    background-color: var(--rutina-primary);
+    border-radius: 999px;
+}
+
+.rutina-detall .targeta-exercicis {
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.04);
+    margin-bottom: 2.5rem;
+}
+
+.rutina-detall .taula-exercicis {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.rutina-detall .taula-exercicis thead th {
+    background-color: var(--rutina-surface-low);
+    color: var(--rutina-on-surface-variant);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 1.25rem 1.5rem;
+    border: none;
+}
+
+.rutina-detall .taula-exercicis tbody tr {
+    border-top: 1px solid rgba(234, 231, 231, 0.6);
+    transition: background-color 0.15s ease;
+}
+
+.rutina-detall .taula-exercicis tbody tr:hover {
+    background-color: rgba(246, 243, 242, 0.6);
+}
+
+.rutina-detall .taula-exercicis td {
+    padding: 1.25rem 1.5rem;
+    vertical-align: middle;
+}
+
+.rutina-detall .cella-exercici {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rutina-detall .miniatura-exercici {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background-color: var(--rutina-surface-container);
+    flex-shrink: 0;
+}
+
+.rutina-detall .miniatura-exercici img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.rutina-detall .nom-exercici {
+    font-weight: 700;
+    color: var(--rutina-on-surface);
+}
+
+.rutina-detall .xip-categoria {
+    display: inline-block;
+    background-color: var(--rutina-secondary-container);
+    color: var(--rutina-on-secondary-container);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.rutina-detall .valor-metrica {
+    color: var(--rutina-primary);
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.rutina-detall .cella-accions {
+    text-align: right;
+}
+
+.rutina-detall .boto-eliminar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--rutina-error);
+    background-color: transparent;
+    border: 1px solid rgba(186, 26, 26, 0.2);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.rutina-detall .boto-eliminar:hover {
+    background-color: rgba(186, 26, 26, 0.06);
+}
+
+.rutina-detall .estat-buit {
+    background-color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--rutina-on-surface-variant);
+    margin-bottom: 2.5rem;
+    border: 1px dashed var(--rutina-outline);
+}
+
+.rutina-detall .targeta-afegir {
+    background-color: var(--rutina-surface-low);
+    border-radius: 1.5rem;
+    padding: 2rem;
+}
+
+.rutina-detall .etiqueta-camp {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--rutina-on-surface-variant);
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+.rutina-detall .camp-entrada {
+    width: 100%;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: var(--rutina-on-surface);
+    font-weight: 500;
+    transition: box-shadow 0.15s ease;
+    appearance: none;
+}
+
+.rutina-detall .camp-entrada:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(89, 49, 150, 0.35);
+}
+
+.rutina-detall .camp-entrada.no-valid {
+    box-shadow: 0 0 0 0.15rem rgba(186, 26, 26, 0.45);
+}
+
+.rutina-detall .contenidor-seleccio {
+    position: relative;
+}
+
+.rutina-detall .contenidor-seleccio::after {
+    content: "expand_more";
+    font-family: 'Material Symbols Outlined';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--rutina-primary);
+    pointer-events: none;
+}
+
+.rutina-detall .boto-afegir-exercici {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--rutina-primary);
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0.95rem 2rem;
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 0.5rem 1rem rgba(89, 49, 150, 0.2);
+    transition: transform 0.15s ease;
+}
+
+.rutina-detall .boto-afegir-exercici:hover {
+    transform: scale(0.98);
+}
+
+.rutina-detall .missatge-error {
+    color: var(--rutina-error);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    padding-left: 0.25rem;
+}

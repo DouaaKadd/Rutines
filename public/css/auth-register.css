@@ -1,0 +1,184 @@
+/*
+ * Estils de la vista registre (auth).
+ * Aplicats a resources/views/auth/register.blade.php.
+ */
+
+:root {
+    --primary: #8930b0;
+    --primary-dim: #7c20a3;
+    --on-primary: #ffffff;
+    --surface: #f9f6f5;
+    --surface-container-lowest: #ffffff;
+    --on-surface: #2f2e2e;
+    --on-surface-variant: #5c5b5b;
+    --outline: rgba(120, 118, 118, 0.2);
+    --outline-variant: #afacac;
+    --error: #b41340;
+    --font-headline: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Aplico el color de fons a html (no a body) perquè el body en transparent deixi veure
+   la imatge .fons-visual que té z-index negatiu. Si el body fos opac, taparia la imatge. */
+html { background-color: var(--surface); }
+
+body {
+    background-color: transparent;
+    font-family: var(--font-body);
+    color: var(--on-surface);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Accents del fons */
+.accent-fons-1 {
+    position: fixed; top: -10%; right: -10%;
+    width: 500px; height: 500px;
+    background: rgba(137, 48, 176, 0.08);
+    border-radius: 50%; filter: blur(80px);
+    z-index: -1; pointer-events: none;
+}
+.accent-fons-2 {
+    position: fixed; bottom: -5%; left: -5%;
+    width: 400px; height: 400px;
+    background: rgba(157, 54, 93, 0.05);
+    border-radius: 50%; filter: blur(80px);
+    z-index: -1; pointer-events: none;
+}
+
+/* Imatge de fons (mateixa que al login) */
+.fons-visual { position: fixed; inset: 0; z-index: -10; pointer-events: none; opacity: 0.4; }
+.fons-visual img { width: 100%; height: 100%; object-fit: cover; }
+.capa-fons {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top right, var(--surface) 0%, rgba(249, 246, 245, 0.9) 40%, rgba(249, 246, 245, 0.2) 100%);
+}
+
+main { width: 100%; max-width: 700px; z-index: 10; }
+
+.contenidor-logo { text-align: center; margin-bottom: 2.5rem; }
+.text-logo {
+    font-family: var(--font-headline);
+    font-weight: 800; font-size: 2.5rem;
+    letter-spacing: -0.05em; color: var(--on-surface);
+    margin-bottom: 0.25rem;
+}
+.punt-logo { color: var(--primary); }
+.subtext-logo {
+    color: var(--on-surface-variant);
+    font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; font-size: 0.65rem;
+}
+
+/* Targeta */
+.targeta {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1.5rem;
+    box-shadow: 0 20px 40px rgba(47, 46, 46, 0.06);
+    padding: 3rem;
+    margin-bottom: 3rem;
+}
+.capcalera-targeta { margin-bottom: 2.5rem; text-align: center; }
+.titol-targeta {
+    font-family: var(--font-headline);
+    font-size: 2rem; font-weight: 700;
+    color: var(--primary); margin-bottom: 0.5rem;
+}
+.subtitol-targeta { color: var(--on-surface-variant); font-size: 0.875rem; }
+
+/* Formulari */
+form { display: flex; flex-direction: column; gap: 1.5rem; }
+.graella-formulari { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+@media (max-width: 640px) {
+    .graella-formulari { grid-template-columns: 1fr; }
+    .targeta { padding: 2rem 1.5rem; }
+}
+
+.grup-camp { display: flex; flex-direction: column; gap: 0.5rem; }
+
+label {
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--on-surface);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--outline);
+    border-radius: 0.75rem;
+    background-color: var(--surface-container-lowest);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(137, 48, 176, 0.1);
+}
+input::placeholder { color: var(--outline-variant); }
+input.no-valid { border-color: var(--error); }
+.missatge-error { color: var(--error); font-size: 0.75rem; font-weight: 500; margin-top: 0.25rem; }
+
+/* Boto enviar */
+.boto-enviar {
+    width: 100%;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border: none; border-radius: 0.75rem;
+    padding: 1.1rem; font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 10px 20px rgba(137, 48, 176, 0.2);
+    margin-top: 1rem;
+}
+.boto-enviar:hover { background-color: var(--primary-dim); transform: translateY(-1px); box-shadow: 0 12px 24px rgba(137, 48, 176, 0.25); }
+.boto-enviar:active { transform: scale(0.98); }
+
+/* Enllac al peu */
+.enllac-peu {
+    text-align: center;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
+}
+.enllac-peu a {
+    color: var(--primary); font-weight: 700;
+    text-decoration: none; margin-left: 0.25rem;
+}
+.enllac-peu a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Icones decoratives */
+.contenidor-decorat {
+    display: flex; justify-content: center; align-items: center;
+    gap: 2rem; margin-top: 3rem; opacity: 0.4;
+    transition: opacity 0.5s ease;
+}
+.contenidor-decorat:hover { opacity: 0.8; }
+.element-decorat { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.etiqueta-decorat { font-size: 0.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; }
+.separador-decorat { width: 3rem; height: 1px; background-color: var(--outline-variant); }
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 1.5rem;
+}

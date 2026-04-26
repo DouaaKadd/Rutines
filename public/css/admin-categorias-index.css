@@ -1,0 +1,413 @@
+/*
+ * Estils de la vista llistat de categories (admin).
+ * Aplicats a resources/views/admin/categorias/index.blade.php.
+ */
+
+.cat-llistat {
+    --cl-primary: #4f1c9e;
+    --cl-primary-soft: #ebddff;
+    --cl-primary-container: #673ab7;
+    --cl-tertiary: #5f3500;
+    --cl-tertiary-fixed: #ffdcbf;
+    --cl-secondary-container: #dac5fe;
+    --cl-on-secondary-container: #3e2a67;
+    --cl-surface: #fcf9f8;
+    --cl-surface-low: #f6f3f2;
+    --cl-surface-container: #f0eded;
+    --cl-surface-container-high: #eae7e7;
+    --cl-on-surface: #1c1b1b;
+    --cl-on-surface-variant: #4a4453;
+    --cl-outline: #7b7484;
+    --cl-outline-variant: #ccc3d5;
+    --cl-error: #ba1a1a;
+}
+
+.cat-llistat h1,
+.cat-llistat h2,
+.cat-llistat h3,
+.cat-llistat h4 {
+    letter-spacing: -0.01em;
+}
+
+/* ===== HEADER ===== */
+.cl-capcalera {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+@media (min-width: 768px) {
+    .cl-capcalera {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+.cl-etiqueta-superior {
+    display: block;
+    color: var(--cl-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.cl-titol {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--cl-on-surface);
+    margin: 0 0 0.6rem 0;
+}
+
+.cl-subtitol {
+    color: var(--cl-on-surface-variant);
+    max-width: 32rem;
+    margin: 0;
+}
+
+.cl-boto-primari {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background-color: var(--cl-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.95rem 1.75rem;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    border: none;
+    box-shadow: 0 0.5rem 1.25rem rgba(79, 28, 158, 0.2);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+    white-space: nowrap;
+}
+
+.cl-boto-primari:hover {
+    color: #ffffff;
+    background-color: var(--cl-primary-container);
+    transform: scale(0.98);
+}
+
+/* ===== STATS ===== */
+.cl-estadistiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+    .cl-estadistiques {
+        grid-template-columns: 1fr 1fr 2fr;
+    }
+}
+
+.cl-estadistica {
+    background-color: var(--cl-surface-low);
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.cl-estadistica.accent {
+    border-left: 4px solid var(--cl-primary);
+}
+
+.cl-etiqueta-estadistica {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cl-outline);
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.cl-valor-estadistica {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--cl-on-surface);
+    margin: 0;
+    line-height: 1.1;
+}
+
+.cl-valor-estadistica.primari {
+    color: var(--cl-primary);
+    font-size: 1.5rem;
+}
+
+.cl-consell {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--cl-primary-container);
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.cl-consell .consell-etiqueta {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin: 0 0 0.25rem 0;
+}
+
+.cl-consell .consell-text {
+    font-size: 0.88rem;
+    margin: 0;
+    max-width: 28rem;
+    position: relative;
+    z-index: 1;
+}
+
+.cl-consell .consell-icona {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -0.5rem;
+    font-size: 5rem;
+    opacity: 0.2;
+    transform: rotate(12deg);
+}
+
+/* ===== TABLE CARD ===== */
+.cl-targeta-taula {
+    background-color: #ffffff;
+    border: 1px solid rgba(204, 195, 213, 0.15);
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 0.25rem 0.75rem rgba(28, 27, 27, 0.03);
+    margin-bottom: 2.5rem;
+}
+
+.cl-capcalera-taula {
+    padding: 1.25rem 1.5rem;
+    background-color: rgba(246, 243, 242, 0.5);
+    border-bottom: 1px solid rgba(204, 195, 213, 0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.cl-xip-comptador {
+    background-color: var(--cl-primary-soft);
+    color: var(--cl-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+}
+
+.cl-contenidor-taula {
+    overflow-x: auto;
+}
+
+.cl-taula {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    margin: 0;
+}
+
+.cl-taula thead th {
+    background-color: rgba(246, 243, 242, 0.3);
+    color: var(--cl-outline);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 1.25rem 1.5rem;
+    border: none;
+    white-space: nowrap;
+}
+
+.cl-taula tbody td {
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid rgba(204, 195, 213, 0.1);
+    vertical-align: middle;
+}
+
+.cl-taula tbody tr:hover {
+    background-color: rgba(246, 243, 242, 0.5);
+}
+
+.cl-id {
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: rgba(79, 28, 158, 0.4);
+    white-space: nowrap;
+}
+
+.cl-cella-nom {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.cl-caixa-icona {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(79, 28, 158, 0.1);
+    color: var(--cl-primary);
+    flex-shrink: 0;
+}
+
+.cl-caixa-icona.alt {
+    background-color: var(--cl-tertiary-fixed);
+    color: var(--cl-tertiary);
+}
+
+.cl-caixa-icona .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1;
+}
+
+.cl-nom {
+    font-weight: 700;
+    color: var(--cl-on-surface);
+}
+
+.cl-descripcio {
+    color: var(--cl-on-surface-variant);
+    font-size: 0.85rem;
+    max-width: 22rem;
+    margin: 0;
+}
+
+.cl-pastilla-comptador {
+    display: inline-block;
+    background-color: var(--cl-secondary-container);
+    color: var(--cl-on-secondary-container);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.cl-accions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.35rem;
+}
+
+.cl-boto-icona {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    text-decoration: none;
+}
+
+.cl-boto-icona.veure,
+.cl-boto-icona.editar {
+    color: var(--cl-primary);
+}
+
+.cl-boto-icona.veure:hover,
+.cl-boto-icona.editar:hover {
+    background-color: rgba(79, 28, 158, 0.1);
+}
+
+.cl-boto-icona.eliminar {
+    color: var(--cl-error);
+}
+
+.cl-boto-icona.eliminar:hover {
+    background-color: rgba(186, 26, 26, 0.1);
+}
+
+.cl-boto-icona .material-symbols-outlined {
+    font-size: 1.2rem;
+}
+
+.cl-accions form {
+    margin: 0;
+    display: inline-flex;
+}
+
+.cl-text-dreta {
+    text-align: right;
+}
+
+/* ===== FEATURED BANNER ===== */
+.cl-banner {
+    position: relative;
+    height: 220px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+}
+
+.cl-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.cl-banner:hover img {
+    transform: scale(1.05);
+}
+
+.cl-banner-capa {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 2.5rem;
+    background: linear-gradient(to right, rgba(79, 28, 158, 0.92), rgba(79, 28, 158, 0.3) 60%, transparent);
+}
+
+.cl-banner-contingut {
+    max-width: 26rem;
+    color: #ffffff;
+    position: relative;
+    z-index: 1;
+}
+
+.cl-banner-contingut h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.cl-banner-contingut p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin: 0 0 1.25rem 0;
+}
+
+.cl-banner-boto {
+    display: inline-block;
+    background-color: #ffffff;
+    color: var(--cl-primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.cl-banner-boto:hover {
+    background-color: var(--cl-primary-soft);
+    color: var(--cl-primary);
+}

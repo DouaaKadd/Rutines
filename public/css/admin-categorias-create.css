@@ -1,0 +1,232 @@
+/*
+ * Estils de la vista crear categoria (admin).
+ * Aplicats a resources/views/admin/categorias/create.blade.php.
+ */
+
+.cat-crear {
+    --cc-primary: #4f1c9e;
+    --cc-primary-soft: #ebddff;
+    --cc-primary-container: #673ab7;
+    --cc-surface-low: #f6f3f2;
+    --cc-surface-container: #f0eded;
+    --cc-on-surface: #1c1b1b;
+    --cc-on-surface-variant: #4a4453;
+    --cc-outline: #7b7484;
+    --cc-outline-variant: #ccc3d5;
+    --cc-error: #ba1a1a;
+}
+
+.cat-crear h1,
+.cat-crear h3 {
+    letter-spacing: -0.01em;
+}
+
+/* ===== HEADER ===== */
+.cc-capcalera {
+    margin-bottom: 2.5rem;
+}
+
+.cc-etiqueta-superior {
+    display: block;
+    color: var(--cc-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.cc-titol {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--cc-on-surface);
+    margin: 0 0 0.6rem 0;
+}
+
+.cc-subtitol {
+    color: var(--cc-on-surface-variant);
+    max-width: 40rem;
+    margin: 0;
+}
+
+/* ===== LAYOUT ===== */
+.cc-graella {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (min-width: 992px) {
+    .cc-graella {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.cc-targeta {
+    background-color: #ffffff;
+    border: 1px solid rgba(204, 195, 213, 0.2);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(28, 27, 27, 0.03);
+}
+
+.cc-targeta h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cc-on-surface);
+    margin: 0 0 1.5rem 0;
+}
+
+/* ===== FORM ===== */
+.cc-camp {
+    margin-bottom: 1.5rem;
+}
+
+.cc-etiqueta {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cc-on-surface-variant);
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+.cc-entrada {
+    width: 100%;
+    background-color: var(--cc-surface-low);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: var(--cc-on-surface);
+    font-weight: 500;
+    transition: box-shadow 0.15s ease;
+}
+
+.cc-entrada:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(79, 28, 158, 0.35);
+}
+
+.cc-entrada.no-valid {
+    box-shadow: 0 0 0 0.15rem rgba(186, 26, 26, 0.45);
+}
+
+.cc-no-valid {
+    color: var(--cc-error);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    padding-left: 0.25rem;
+}
+
+/* ===== ACTIONS ===== */
+.cc-accions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(204, 195, 213, 0.2);
+    margin-top: 1rem;
+}
+
+.cc-boto-primari,
+.cc-boto-contorn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 0.65rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.cc-boto-primari {
+    background-color: var(--cc-primary);
+    color: #ffffff;
+    box-shadow: 0 0.5rem 1rem rgba(79, 28, 158, 0.2);
+    flex: 1;
+    justify-content: center;
+}
+
+.cc-boto-primari:hover {
+    color: #ffffff;
+    background-color: var(--cc-primary-container);
+    transform: scale(0.98);
+}
+
+.cc-boto-contorn {
+    background-color: #ffffff;
+    color: var(--cc-on-surface);
+    border: 1px solid var(--cc-outline-variant);
+}
+
+.cc-boto-contorn:hover {
+    background-color: var(--cc-surface-low);
+    color: var(--cc-on-surface);
+}
+
+/* ===== SIDE INFO ===== */
+.cc-targeta-consell {
+    background-color: var(--cc-primary-container);
+    color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.cc-targeta-consell h4 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.cc-targeta-consell p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    margin: 0 0 1rem 0;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+}
+
+.cc-targeta-consell ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.cc-targeta-consell li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0.4rem 0;
+}
+
+.cc-targeta-consell li .material-symbols-outlined {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.cc-targeta-consell .icona-fons {
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    font-size: 7rem;
+    opacity: 0.12;
+    transform: rotate(12deg);
+}

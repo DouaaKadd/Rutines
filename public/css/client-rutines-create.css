@@ -1,0 +1,235 @@
+/*
+ * Estils de la vista crear rutina (client).
+ * Aplicats a resources/views/client/rutines/create.blade.php.
+ */
+
+.crear-rutina-contenidor {
+    display: flex;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.crear-rutina-targeta {
+    width: 100%;
+    max-width: 900px;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+    .crear-rutina-targeta {
+        grid-template-columns: 4fr 8fr;
+    }
+}
+
+.panell-lateral {
+    position: relative;
+    background-color: var(--bs-primary, #593196);
+    color: #ffffff;
+    padding: 2rem;
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.panell-lateral-fons {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.panell-lateral-fons img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    filter: grayscale(100%);
+}
+
+.panell-lateral-fons::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(89, 49, 150, 0.5), rgba(89, 49, 150, 1));
+}
+
+.panell-lateral-contingut {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.panell-lateral-titol {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.panell-lateral-subtitol {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.panell-lateral-element {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.panell-lateral-element .caixa-icona {
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.panell-lateral-element span.label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.panell-formulari {
+    padding: 2.5rem;
+}
+
+.panell-formulari h2 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.panell-formulari .subtitol {
+    color: #6c757d;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.etiqueta-camp {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+    margin-left: 0.25rem;
+}
+
+.camp-entrada {
+    width: 100%;
+    background-color: #f6f3f2;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    color: #1c1b1b;
+    transition: box-shadow 0.2s ease-in-out;
+}
+
+.camp-entrada:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(89, 49, 150, 0.35);
+    background-color: #f6f3f2;
+}
+
+.camp-entrada.no-valid {
+    box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.45);
+}
+
+.camp-amb-icona {
+    position: relative;
+}
+
+.camp-amb-icona .icona-camp {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9a94a3;
+    pointer-events: none;
+}
+
+.accions-formulari {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+@media (min-width: 576px) {
+    .accions-formulari {
+        flex-direction: row;
+    }
+}
+
+.boto-tornar {
+    flex: 1;
+    padding: 0.9rem 1.5rem;
+    border: 2px solid #ccc3d5;
+    background-color: transparent;
+    color: #1c1b1b;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.boto-tornar:hover {
+    background-color: #ebe7ee;
+    color: #1c1b1b;
+}
+
+.boto-enviar {
+    flex: 2;
+    padding: 0.9rem 1.5rem;
+    border: none;
+    background-color: var(--bs-primary, #593196);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.boto-enviar:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(89, 49, 150, 0.35);
+    transform: translateY(-1px);
+}
+
+.boto-enviar:active {
+    transform: scale(0.98);
+}
+
+.missatge-error {
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    margin-left: 0.25rem;
+}

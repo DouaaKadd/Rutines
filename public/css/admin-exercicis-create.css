@@ -1,0 +1,316 @@
+/*
+ * Estils de la vista crear exercici (admin).
+ * Aplicats a resources/views/admin/exercicis/create.blade.php.
+ */
+
+.ex-crear {
+    --ec-primary: #4f1c9e;
+    --ec-primary-soft: #ebddff;
+    --ec-primary-container: #673ab7;
+    --ec-secondary-container: #dac5fe;
+    --ec-surface-low: #f6f3f2;
+    --ec-surface-container: #f0eded;
+    --ec-on-surface: #1c1b1b;
+    --ec-on-surface-variant: #4a4453;
+    --ec-outline: #7b7484;
+    --ec-outline-variant: #ccc3d5;
+    --ec-error: #ba1a1a;
+}
+
+.ex-crear h1,
+.ex-crear h3 {
+    letter-spacing: -0.01em;
+}
+
+/* ===== HEADER ===== */
+.ec-capcalera {
+    margin-bottom: 2.5rem;
+}
+
+.ec-etiqueta-superior {
+    display: block;
+    color: var(--ec-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.ec-titol {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--ec-on-surface);
+    margin: 0 0 0.6rem 0;
+}
+
+.ec-subtitol {
+    color: var(--ec-on-surface-variant);
+    max-width: 40rem;
+    margin: 0;
+}
+
+/* ===== LAYOUT ===== */
+.ec-graella {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (min-width: 992px) {
+    .ec-graella {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+.ec-targeta {
+    background-color: #ffffff;
+    border: 1px solid rgba(204, 195, 213, 0.2);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 0.25rem 0.75rem rgba(28, 27, 27, 0.03);
+}
+
+.ec-targeta h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ec-on-surface);
+    margin: 0 0 1.5rem 0;
+}
+
+/* ===== FORM ===== */
+.ec-camp {
+    margin-bottom: 1.5rem;
+}
+
+.ec-etiqueta {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ec-on-surface-variant);
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+.ec-entrada {
+    width: 100%;
+    background-color: var(--ec-surface-low);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: var(--ec-on-surface);
+    font-weight: 500;
+    transition: box-shadow 0.15s ease;
+    appearance: none;
+}
+
+.ec-entrada:focus {
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(79, 28, 158, 0.35);
+}
+
+.ec-entrada.no-valid {
+    box-shadow: 0 0 0 0.15rem rgba(186, 26, 26, 0.45);
+}
+
+.ec-contenidor-seleccio {
+    position: relative;
+}
+
+.ec-contenidor-seleccio::after {
+    content: "expand_more";
+    font-family: 'Material Symbols Outlined';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ec-primary);
+    pointer-events: none;
+}
+
+.ec-no-valid {
+    color: var(--ec-error);
+    font-size: 0.8rem;
+    margin-top: 0.4rem;
+    padding-left: 0.25rem;
+}
+
+/* ===== FILE UPLOAD ===== */
+.ec-fitxer {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--ec-surface-low);
+    border-radius: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.ec-imatge-previa {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 0.65rem;
+    overflow: hidden;
+    background-color: var(--ec-surface-container);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ec-outline);
+    flex-shrink: 0;
+    border: 1px solid rgba(204, 195, 213, 0.25);
+}
+
+.ec-imatge-previa .material-symbols-outlined {
+    font-size: 2rem;
+}
+
+.ec-fitxer-meta {
+    flex: 1;
+    min-width: 200px;
+}
+
+.ec-fitxer-meta p {
+    font-size: 0.85rem;
+    color: var(--ec-on-surface-variant);
+    margin: 0 0 0.5rem 0;
+}
+
+.ec-fitxer-entrada {
+    width: 100%;
+    font-size: 0.82rem;
+    color: var(--ec-on-surface-variant);
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.ec-fitxer-entrada::-webkit-file-upload-button,
+.ec-fitxer-entrada::file-selector-button {
+    background-color: var(--ec-primary-soft);
+    color: var(--ec-primary);
+    border: none;
+    padding: 0.45rem 0.95rem;
+    font-weight: 700;
+    border-radius: 0.45rem;
+    cursor: pointer;
+    margin-right: 0.75rem;
+    font-size: 0.78rem;
+}
+
+.ec-fitxer-entrada::-webkit-file-upload-button:hover,
+.ec-fitxer-entrada::file-selector-button:hover {
+    background-color: var(--ec-secondary-container);
+}
+
+/* ===== ACTIONS ===== */
+.ec-accions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(204, 195, 213, 0.2);
+    margin-top: 1rem;
+}
+
+.ec-boto-primari,
+.ec-boto-contorn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 0.65rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.ec-boto-primari {
+    background-color: var(--ec-primary);
+    color: #ffffff;
+    box-shadow: 0 0.5rem 1rem rgba(79, 28, 158, 0.2);
+    flex: 1;
+    justify-content: center;
+}
+
+.ec-boto-primari:hover {
+    color: #ffffff;
+    background-color: var(--ec-primary-container);
+    transform: scale(0.98);
+}
+
+.ec-boto-contorn {
+    background-color: #ffffff;
+    color: var(--ec-on-surface);
+    border: 1px solid var(--ec-outline-variant);
+}
+
+.ec-boto-contorn:hover {
+    background-color: var(--ec-surface-low);
+    color: var(--ec-on-surface);
+}
+
+/* ===== SIDE TIPS ===== */
+.ec-targeta-consell {
+    background-color: var(--ec-primary-container);
+    color: #ffffff;
+    border-radius: 1.5rem;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.ec-targeta-consell h4 {
+    color: #ffffff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ec-targeta-consell p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    margin: 0 0 1rem 0;
+    position: relative;
+    z-index: 1;
+    line-height: 1.6;
+}
+
+.ec-targeta-consell ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.ec-targeta-consell li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 0.4rem 0;
+}
+
+.ec-targeta-consell li .material-symbols-outlined {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+}
+
+.ec-targeta-consell .icona-fons {
+    position: absolute;
+    right: -1rem;
+    bottom: -1rem;
+    font-size: 7rem;
+    opacity: 0.12;
+    transform: rotate(12deg);
+}

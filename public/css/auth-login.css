@@ -1,0 +1,188 @@
+/*
+ * Estils de la vista login (auth).
+ * Aplicats a resources/views/auth/login.blade.php.
+ */
+
+:root {
+    --primary: #8930b0;
+    --primary-dim: #7c20a3;
+    --primary-light: #d97dff;
+    --background: #f9f6f5;
+    --surface: #ffffff;
+    --surface-variant: #f3f0ef;
+    --text-main: #2f2e2e;
+    --text-muted: #5c5b5b;
+    --outline: #787676;
+    --outline-variant: #afacac;
+    --error: #b41340;
+    --font-headline: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+/* Aplico el color de fons a html (no a body) perquè el body en transparent deixi veure
+   la imatge .fons-visual que té z-index negatiu. Si el body fos opac, taparia la imatge. */
+html { background-color: var(--background); }
+
+body {
+    background-color: transparent;
+    font-family: var(--font-body);
+    color: var(--text-main);
+    line-height: 1.5;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Capcalera */
+header {
+    position: fixed; top: 0; left: 0; width: 100%; height: 80px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    z-index: 50; display: flex; align-items: center; padding: 0 1.5rem;
+}
+.contenidor-capcalera { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; justify-content: center; }
+@media (min-width: 768px) { .contenidor-capcalera { justify-content: flex-start; } }
+.logo { font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.025em; color: #0e0e0e; text-decoration: none; }
+
+/* Contingut principal */
+main {
+    flex-grow: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 6rem 1.5rem; position: relative;
+}
+
+/* Decoratius */
+.bombolla { position: absolute; border-radius: 50%; filter: blur(100px); z-index: -1; opacity: 0.2; }
+.bombolla-1 { top: 25%; left: -5rem; width: 16rem; height: 16rem; background-color: var(--primary-light); }
+.bombolla-2 { bottom: 25%; right: -5rem; width: 24rem; height: 24rem; background-color: #ff8db2; opacity: 0.1; }
+
+/* Targeta */
+.contenidor-acces { width: 100%; max-width: 440px; z-index: 10; }
+.targeta-acces {
+    background-color: var(--surface);
+    border-radius: 0.75rem;
+    padding: 2rem;
+    box-shadow: 0 20px 40px rgba(47, 46, 46, 0.06);
+    transition: all 0.3s ease;
+}
+@media (min-width: 768px) { .targeta-acces { padding: 3rem; } }
+
+.capcalera-targeta { text-align: center; margin-bottom: 2.5rem; }
+.capcalera-targeta h1 {
+    font-family: var(--font-headline);
+    font-size: 1.875rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+.capcalera-targeta p { color: var(--text-muted); font-weight: 500; }
+
+/* Formulari */
+form { display: flex; flex-direction: column; gap: 1.5rem; }
+.grup-camp { display: flex; flex-direction: column; gap: 0.5rem; }
+.etiqueta-camp {
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--text-muted); margin-left: 0.25rem;
+}
+.contenidor-entrada { position: relative; }
+.icona-entrada {
+    position: absolute; left: 1rem; top: 50%;
+    transform: translateY(-50%); color: var(--outline); pointer-events: none;
+}
+.camp-entrada {
+    width: 100%; padding: 1rem 1rem 1rem 2.75rem;
+    background-color: var(--surface-variant);
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    font-family: var(--font-body); font-size: 1rem;
+    color: var(--text-main); outline: none;
+    transition: all 0.2s ease;
+}
+.camp-entrada:focus {
+    border-color: var(--primary);
+    background-color: var(--surface);
+    box-shadow: 0 0 0 4px rgba(137, 48, 176, 0.1);
+}
+.camp-entrada::placeholder { color: var(--outline-variant); }
+.camp-entrada.no-valid { border-color: var(--error); }
+.missatge-error { color: var(--error); font-size: 0.875rem; font-weight: 500; margin-top: 0.25rem; }
+
+.opcions-formulari { display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0; }
+.contenidor-casella { display: flex; align-items: center; cursor: pointer; }
+.contenidor-casella input {
+    width: 1.25rem; height: 1.25rem; border-radius: 0.375rem;
+    border: 1px solid var(--outline-variant); cursor: pointer; accent-color: var(--primary);
+}
+.contenidor-casella label {
+    margin-left: 0.75rem; font-size: 0.875rem;
+    font-weight: 500; color: var(--text-muted); cursor: pointer;
+}
+
+.boto-enviar {
+    width: 100%; padding: 1rem;
+    background-color: var(--primary);
+    color: #ffffff; border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(137, 48, 176, 0.2);
+    transition: all 0.2s ease;
+}
+.boto-enviar:hover { background-color: var(--primary-dim); transform: translateY(-1px); }
+.boto-enviar:active { transform: scale(0.98); }
+
+/* Separador */
+.separador { position: relative; margin: 2rem 0; text-align: center; }
+.separador::before {
+    content: ""; position: absolute; top: 50%; left: 0;
+    width: 100%; height: 1px; background-color: #e5e2e1; z-index: 1;
+}
+.text-separador {
+    position: relative; display: inline-block;
+    background-color: var(--surface); padding: 0 1rem;
+    font-size: 0.75rem; text-transform: uppercase;
+    font-weight: 700; letter-spacing: 0.1em;
+    color: var(--outline); z-index: 2;
+}
+
+/* Peu de targeta */
+.peu-targeta { margin-top: 2rem; text-align: center; }
+.peu-targeta p { font-weight: 500; color: var(--text-muted); }
+.peu-targeta a {
+    color: var(--primary); font-weight: 700;
+    text-decoration: none; margin-left: 0.25rem;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+.peu-targeta a:hover { border-bottom-color: var(--primary); }
+
+/* Fons visual */
+.fons-visual { position: fixed; inset: 0; z-index: -10; pointer-events: none; opacity: 0.4; }
+.fons-visual img { width: 100%; height: 100%; object-fit: cover; }
+.capa-fons {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top right, var(--background) 0%, rgba(249, 246, 245, 0.9) 40%, rgba(249, 246, 245, 0.2) 100%);
+}
+
+/* Peu de pagina */
+footer {
+    width: 100%; padding: 3rem 2rem;
+    background-color: #f5f5f4;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between;
+    gap: 1rem; font-size: 0.875rem;
+}
+@media (min-width: 768px) { footer { flex-direction: row; } }
+.logo-peu { font-family: var(--font-headline); font-weight: 700; font-size: 1.125rem; color: #1c1917; }
+.copyright-peu { color: #78716c; }
